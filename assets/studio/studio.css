@@ -66,6 +66,34 @@ a:hover,button:hover {color:var(--accent)}
 .privacy a {text-decoration:underline}
 .content-page {padding-top:3.5rem}
 
+/* The local land mask has no visits. Only the Stats4U image carries counts. */
+.visitors {display:grid;grid-template-columns:1fr 47%;align-items:center;gap:2rem;border-top:1px solid var(--line);padding-top:2.25rem}
+.visitors + .site-footer {margin-top:2.25rem}
+.visitor-copy h2 {font-size:clamp(1.75rem,3vw,2.3rem);letter-spacing:-.032em}
+.visitor-copy p {max-width:34ch;margin:.72rem 0 1rem;color:var(--muted);line-height:1.4}
+.report-link,.visitor-compact a {color:var(--accent)}
+.report-link:hover {text-decoration:underline;text-underline-offset:.22em}
+.report-link svg {vertical-align:-.14em;width:1em;height:1em}
+.visitor-map {display:grid;aspect-ratio:360/186;place-items:center;min-width:0;position:relative}
+.visitor-map > img {width:100%;height:auto;opacity:.65}
+.visitor-map.loaded > img {visibility:hidden}
+.visitor-map [data-counter] {display:grid;place-items:center;position:absolute;inset:0}
+.visitor-map [data-counter] img {width:100%;height:auto}
+.visitor-compact,.visitor-privacy label {display:flex;align-items:center;gap:.75rem}
+.visitor-compact img {height:1.5rem;width:auto}
+.visitor-privacy {flex-basis:auto}
+.visitor-privacy[open] {flex-basis:100%}
+.visitor-privacy label {margin-top:1rem;gap:.4rem;cursor:pointer;width:fit-content;color:var(--text)}
+.visitor-privacy input {accent-color:var(--accent);width:1rem;height:1rem}
+#counter-status:not(:empty) {display:block;margin-top:.6rem;color:var(--muted)}
+@media(max-width:700px) {
+  .visitors {grid-template-columns:1fr;gap:1.25rem;padding-top:1.8rem}
+  .visitors + .site-footer {margin-top:1.75rem}
+  .visitor-map {width:min(100%,28rem);justify-self:center}
+  .visitor-copy p {margin:.6rem 0;max-width:none;font-size:1.06rem}
+}
+
+
 /* The introduction and its interactive signature share a baseline. */
 .intro {display:grid;grid-template-columns:1.26fr 1fr;gap:2rem;align-items:center;padding:3.1rem 0 3.6rem}
 .intro h1 {font-size:clamp(3.3rem,5.55vw,4.45rem);letter-spacing:-.048em;margin-bottom:1rem}

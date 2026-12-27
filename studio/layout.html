@@ -37,9 +37,26 @@
     </button>
   </header>
   {{ content }}
+  {% include 'visitors' %}
   <footer class="site-footer shell">
     <span>© {{ 'now' | date: '%Y' }} Siyuan Chen</span>
     <a href="mailto:chensiyuan030105@gmail.com">chensiyuan030105@gmail.com</a>
+    {% unless page.template == 'home' %}
+    <span class="visitor-compact">
+      <a href="/#visitors">Visitor map</a>
+      <a href="{{ report }}" data-counter aria-label="View visitor statistics on Stats4U" hidden>
+        <template><img src="https://www.stats4u.net/c/2989780291-950.png?form=pill&pal=mint&m=uniq" alt="Visitor counter"></template>
+      </a>
+    </span>
+    {% endunless %}
+    <details class="privacy visitor-privacy">
+      <summary>Visitor privacy</summary>
+      <p>Siyuan Chen uses <a href="https://www.stats4u.net/en/privacy">Stats4U</a> in Poland to measure readership. Its counter uses your IP address and browser information to estimate your city and count daily visitors without cookies. The public report can show approximate location, time and device information. It does not display IP addresses.</p>
+      <p>Stats4U keeps daily identifiers for two days, IP addresses in server logs for up to 14 days and daily totals normally for 400 days. You can opt out on this browser or use Do Not Track or Global Privacy Control. For privacy requests, <a href="mailto:chensiyuan030105@gmail.com">email me</a>.</p>
+      <label hidden><input type="checkbox" id="include-visits"> Include my visits on this browser</label>
+      <span id="counter-status" role="status"></span>
+      <noscript>The visitor counter is off because JavaScript is disabled.</noscript>
+    </details>
     {% if websiteId != '' %}
     <details class="privacy">
       <summary>Site analytics</summary>

@@ -24,11 +24,17 @@ Open http://127.0.0.1:4173/ and rebuild after editing. The GitHub Pages workflow
 - studio/selected.html is shared by the home and publication pages. Links to the media work without JavaScript. On desktop, hovering or focusing a figure plays a silent preview. Clicking opens a larger player or the full figure.
 - scripts/check.mjs verifies the expected selection and its order, paper links, media, hidden works, anchors, routes and browser modules. Update the expected IDs there when intentionally changing the selection.
 
-## Optional analytics
+## Visitor map
 
-The default build has no tracker. To connect a private Umami Cloud dashboard, add chensiyuan030105.github.io in Umami and set the GitHub Actions repository variable UMAMI_WEBSITE_ID to its public website UUID. Use the website ID only. Account credentials and API keys should stay outside the build. Rebuild and verify the dashboard after deployment. Remove the variable and rebuild to disable collection.
+The production site uses the [Stats4U image counter](https://www.stats4u.net/en/maps). The homepage displays a world map with estimated city locations. Other pages show a small counter with the same public ID. Opening the [public report](https://www.stats4u.net/live/2989780291) shows page views and the sum of daily visitors. The counter is set to Asia/Shanghai and excludes recognised bots. Keep the private management link outside this repository.
 
-The tracker runs only on the production domain, excludes page query parameters and fragments, and respects the browser's Do Not Track setting. Events include CV, Paper, Project, Code, Publisher and Preview. Research events include the bibliography key as work. Location in the dashboard is an estimate. The site never requests browser geolocation or assigns personal identifiers.
+The embed stays in an inert template on previews, with Do Not Track or Global Privacy Control, or after opting out via Visitor privacy. The fallback is a local dotted land mask made from [Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/), with no visitor data. See the [counter privacy information](https://www.stats4u.net/en/privacy-embed).
+
+## Optional Umami analytics
+
+To connect a private Umami Cloud dashboard, add chensiyuan030105.github.io in Umami and set the GitHub Actions repository variable UMAMI_WEBSITE_ID to its public website UUID. Use the website ID only. Account credentials and API keys should stay outside the build. Rebuild and verify the dashboard after deployment. Remove the variable and rebuild to disable collection.
+
+Umami runs only on the production domain, excludes page query parameters and fragments, and respects the browser's Do Not Track setting. Events include CV, Paper, Project, Code, Publisher and Preview. Research events include the bibliography key as work. Location in the dashboard is an estimate. The site never requests browser geolocation or assigns personal identifiers.
 
 ## Visuals and sources
 

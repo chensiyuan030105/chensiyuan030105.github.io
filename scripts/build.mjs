@@ -50,7 +50,7 @@ const pages = [
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 // Only ship materials used by the current site. The full library stays in the source tree.
-const assets = new Set(['assets/studio/fonts', 'assets/studio/mark.svg', 'assets/img/prof_pic.jpg', 'assets/pdf/cv.pdf',
+const assets = new Set(['assets/studio/fonts', 'assets/studio/mark.svg', 'assets/studio/world.svg', 'assets/img/prof_pic.jpg', 'assets/pdf/cv.pdf',
   ...scripts.map(file => 'assets/studio/' + file)]);
 for (const { poster, video } of papers) {
   for (const file of [poster, video].filter(Boolean)) {

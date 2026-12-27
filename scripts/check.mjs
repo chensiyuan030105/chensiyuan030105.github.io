@@ -16,6 +16,15 @@ for (const [route, source] of html) {
   assert.equal((source.match(/<h1\b/g) || []).length, 1, `${route}: one h1`);
   assert(source.includes('<nav'), `${route}: navigation`);
   assert(!/{[{%]/.test(source), `${route}: no unresolved template syntax`);
+  const counter = [...source.matchAll(/<template><img src="https:\/\/www\.stats4u\.net\/c\/(\d+)-([^"]+)" alt="Visitor counter"><\/template>/g)];
+  assert.equal(counter.length, 1, 'Each page has one inert Stats4U counter');
+  assert.equal((source.match(/stats4u\.net\/c\//g) || []).length, 1);
+  assert.equal(counter[0][1], '2989780291');
+  assert(source.includes('href="https://www.stats4u.net/live/' + counter[0][1] + '"'), 'Public report');
+  assert.equal(counter[0][2].startsWith('map_w.png?'), !route);
+  if (!route) assert(counter[0][2].includes('orte=1') && source.includes('id="visitors"'));
+  assert(source.includes('id="include-visits"') && source.includes('Visitor privacy'));
+  assert(!/stats4u\.net[^"]*(?:[?&]t=|\.js)/i.test(source), 'No private link or third-party analytics script');
   const trackers = [...source.matchAll(/<script [^>]*src="https:\/\/cloud\.umami\.is\/script\.js"[^>]*>/g)];
   assert.equal(trackers.length, websiteId ? 1 : 0, 'Only enable analytics for a configured site');
   if (websiteId) {

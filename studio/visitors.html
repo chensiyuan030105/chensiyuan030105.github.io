@@ -1,0 +1,16 @@
+{% assign report = 'https://www.stats4u.net/live/2989780291' %}
+{% if page.template == 'home' %}
+<section class="visitors shell" id="visitors" aria-labelledby="visitor-title">
+  <div class="visitor-copy">
+    <h2 id="visitor-title">Visitors worldwide</h2>
+    <p>Dots mark approximate cities. Shading shows visits by country.</p>
+    <a class="report-link" href="{{ report }}">Page views and daily visitors <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  </div>
+  <a class="visitor-map" href="{{ report }}" aria-label="View visitor statistics on Stats4U">
+    <img src="/assets/studio/world.svg" width="360" height="186" alt="">
+    <span data-counter>
+      <template><img src="https://www.stats4u.net/c/2989780291-map_w.png?pal=mint&bg=none&kopf=0&orte=1&gr=150" alt="Visitor counter"></template>
+    </span>
+  </a>
+</section>
+{% endif %}
