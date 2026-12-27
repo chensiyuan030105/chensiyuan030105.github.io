@@ -1,75 +1,45 @@
-# Siyuan Chen — Interactive Portfolio
+# Siyuan Chen — academic homepage
 
-A static academic website with an interactive fluid-field identity on the landing page,
-a searchable publication archive, an About page, and a dedicated Demo gallery.
-The landing page uses an independent editorial layout and a cyan/amber flow palette.
-Canvas particles follow a procedural vortex field before converging into SIYUAN CHEN.
-This is an artistic flow visualization, not a numerical fluid solver. The Demos page includes a browser-native stable-fluids pigment experiment.
+The homepage combines a short introduction, an interactive particle signature and seven selected publications. The same list is accessible at /publications/ for direct links. The /about/ page has a longer bio and three updates. The /demos/ route opens the pigment playground.
 
-## Run locally
+## Local preview
 
-Requires Node.js 20 or newer.
+Use Node.js 20 or newer.
 
 ```sh
 npm ci
-npm run dev
+npm run build
+npm run check
+npm run preview
 ```
 
-Open http://127.0.0.1:4173. Re-run `npm run build` after changing source files.
-`npm run preview` serves an existing build. `npm run check` verifies generated
-routes, links, images, bibliography completeness, and JavaScript syntax.
+Open http://127.0.0.1:4173/ and rebuild after editing. The GitHub Pages workflow runs the build and checks before deploying the generated _site directory.
 
-## Edit content
+## Content
 
-- `studio/`: page templates and shared layout. The routes are `/`, `/publications/`, `/demos/`, and `/about/`.
-- `_bibliography/papers.bib`: the original bibliography, still the source of all publications.
-- `_data/thumbnail_sources.yml`: source PDF pages and figure selections for the cropped paper thumbnails (all from pages after the first).
-- `_data/news.yml`: the original news feed, shown on About.
-- `_data/demos.yml`: research demos. Add a thumbnail filename, description, paper URL, and optional project URL here.
-- `assets/studio/`: styles and browser modules. `home.js` implements the fluid identity; `pigment.js` implements the interactive dye simulation.
-- `assets/img/` and `assets/pdf/cv.pdf`: original images and CV, preserved.
-- `scripts/build.mjs`: static build. It copies Three.js locally; no CDN is required at runtime.
+- _bibliography/papers.bib holds the source records. Only entries marked selected={true} appear on the website. Keep author order, equal contribution and corresponding author fields here.
+- _data/demos.yml sets the presentation order, venues, figure descriptions, posters and optional videos by paper_id. The build copies only the media used by selected papers.
+- _data/news.yml stores updates. On About, the three most recent entries with a selected paper_id are shown in file order.
+- assets/pdf/cv.pdf is the public CV. Refresh it when the shortlist changes. The build adds a version to the download link, and the check compares its arXiv links with the selected bibliography.
+- studio/selected.html is shared by the home and publication pages. Links to the media work without JavaScript. On desktop, hovering or focusing a figure plays a silent preview. Clicking opens a larger player or the full figure.
+- scripts/check.mjs verifies the expected selection and its order, paper links, media, hidden works, anchors, routes and browser modules. Update the expected IDs there when intentionally changing the selection.
 
-The GitHub Pages workflow now builds the static site with Node.js and deploys
-`_site/`. Earlier Jekyll templates remain in the repository for reference; they
-are not part of the new build. No Ruby installation is needed.
+## Optional analytics
 
-## Interactions
+The default build has no tracker. To connect a private Umami Cloud dashboard, add chensiyuan030105.github.io in Umami and set the GitHub Actions repository variable UMAMI_WEBSITE_ID to its public website UUID. Use the website ID only. Account credentials and API keys should stay outside the build. Rebuild and verify the dashboard after deployment. Remove the variable and rebuild to disable collection.
 
-The homepage begins with a moving vortex field. After eight seconds it starts
-converging into a two-line particle signature, SIYUAN CHEN. “Form my name” starts
-the transition early; “Release the current” restarts it. Pointer movement displaces
-the current. Pause/Resume, light/dark mode, responsive canvas sampling, and
-reduced-motion preferences are supported; reduced-motion opens on the signature.
+The tracker runs only on the production domain, excludes page query parameters and fragments, and respects the browser's Do Not Track setting. Events include CV, Paper, Project, Code, Publisher and Preview. Research events include the bibliography key as work. Location in the dashboard is an estimate. The site never requests browser geolocation or assigns personal identifiers.
 
-The Demos page includes a live pigment fluid experiment, inspired by Taichi's
-Stable Fluids example. The independent JavaScript CPU solver uses semi-Lagrangian
-advection, 18 Jacobi pressure iterations, and vorticity confinement. Drag or use
-the arrow/Space keys to inject dye, choose a color, adjust brush radius/vorticity,
-pause, and reset. It pauses offscreen and respects reduced-motion preferences.
-The research gallery retains eight previews. Four use H.264 MP4 with looping,
-silent, inline playback; other previews retain the original research GIFs.
-Video cards load only while visible and pause offscreen.
-Expanded videos have native playback/seeking controls and a download link.
-These are recorded results, distinct from the browser's live geometry experiment. Dialogs support
-Escape, focus trapping, and return focus. Reduced-motion preferences pause the fluid simulation; explicit painting controls still work.
+## Visuals and sources
 
-## Licensing
+The homepage canvas draws a vortex that resolves into SIYUAN CHEN. It can be paused and replayed. Motion stops offscreen. The playground uses a separate JavaScript stable-fluids solver with semi-Lagrangian advection, pressure projection and vorticity confinement, inspired by [Taichi](https://github.com/taichi-dev/taichi/blob/master/python/taichi/examples/simulation/stable_fluid.py). Use pointer input or arrow keys and Space to inject pigment.
 
-MIT, with legacy portions from David Lindell and al-folio. Original license
-retained in `LICENSE`. Three.js's MIT license is copied into the output at
-`assets/vendor/THREE-LICENSE.txt`. All webpage typography uses locally served
-Linux Biolinum (regular, bold, italic), converted from the OpenType originals
-in TeX Live's Libertine package. Its license and GPL font exception are retained
-in `assets/studio/fonts/LinuxBiolinum-LICENCE.txt` and `LinuxBiolinum-GPL.txt`.
+- Fast Subspace uses the original dmd.png and a reference/DMD comparison from the authors’ [video](https://www.dgp.toronto.edu/projects/dmd/) at 01:00–01:07.
+- Gauss–Seidel uses the original ICLR2026gsproj.gif, converted to MP4.
+- Protein-TetSphere uses the authors’ ligand_classification.gif.
+- Closing Trajectories uses the local closing-trajectories.gif at its original duration.
+- WorldParticle uses [the project’s lighthouse simulation](https://worldparticle.github.io/WorldParticle_Web/assets/videos/hero-fluid.gif).
+- PRIO uses [the project’s bedroom simulation](https://alessange.github.io/prio/assets/scene/bedroom.mp4).
+- The SHINE schematic is Figure 11 of [the paper](https://arxiv.org/abs/2503.01597). See _data/thumbnail_sources.yml for the original figure reference.
 
-## Video sources
-
-- Subspace Fluids: `3MtPZ-papers_179s2-yaml8_video.mp4`, 01:00–01:07, Ground Truth/DMD comparison.
-- Efficient Open-Boundary Poisson Solves: `haQua-papers_1946s2-yaml7_video.mp4`, 00:31–00:44, ferrofluid comparison.
-- From Surfaces to Volumes: `ligand_classification.gif`, full 8.5-second animation.
-- Gauss–Seidel: all 144 frames of `ICLR2026gsproj.gif`, normalized to 24 fps (6 seconds). The original GIF has no repeat extension, so video loop playback fixes its stopped preview.
-
-MP4s are silent, use broadly supported H.264/yuv420p, and have their metadata at
-the front for quick playback. Source videos were not uploaded in full. Posters
-are representative frames from the same source clips.
+The site serves Linux Biolinum locally. Its license and font exception are in assets/studio/fonts. The original site license and credits for legacy work are in LICENSE. The older Jekyll files are retained as source material outside the deployed site.

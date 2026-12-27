@@ -1,65 +1,42 @@
-- id: worldparticle
-  title: WorldParticle
-  type: Simulation
-  venue: SIGGRAPH Asia 2026
-  image: SIGA2026worldparticle.gif
-  description: Unified world simulation of Lagrangian particle dynamics via Transformer.
-  paper: https://arxiv.org/abs/2605.15305
-  project: https://worldparticle.github.io/WorldParticle_Web/
-- id: gsprojection
-  title: Gauss–Seidel Projection
-  type: Biomolecular
-  venue: ICLR 2026
-  paper_id: chen2026gsprojection
-  video: /assets/studio/media/gauss-seidel.mp4
-  poster: /assets/studio/media/gauss-seidel.jpg
-  description: Physically valid biomolecular interaction modeling with differentiable projection.
-  paper: https://arxiv.org/abs/2510.08946
-- id: closing-trajectories
-  title: Closing Trajectories
-  type: Simulation
-  venue: SCA 2026
-  image: closing-trajectories.gif
-  description: Equation-free cyclic animation via Koopman surrogates.
-  paper: https://arxiv.org/abs/2605.23462
-- id: subspace-fluids
-  title: Subspace Fluid Simulation
-  type: Simulation
-  venue: SIGGRAPH 2025
-  paper_id: chen2025fastsubspace
+# Order here determines the order of selected work on the site.
+- paper_id: chen2025fastsubspace
+  venue: SIGGRAPH 2025 · ACM TOG
+  poster: /assets/studio/media/subspace-teaser.png
   video: /assets/studio/media/subspace-fluids.mp4
-  poster: /assets/studio/media/subspace-fluids.jpg
-  description: Fast fluid simulation with an online temporally-aware reduced basis.
-  paper: https://arxiv.org/abs/2502.05339
-  project: https://www.dgp.toronto.edu/projects/dmd/
-- id: surfaces-to-volumes
-  title: From Surfaces to Volumes
-  type: Biomolecular
-  venue: Preprint · 2026
-  paper_id: chen2026surfacestovolumes
-  video: /assets/studio/media/surfaces-to-volumes.mp4
+  alt: A purple vortex ring develops a rippled surface as it moves through a fluid.
+  caption: Rayleigh–Taylor instability in the reference simulation (left) and the reduced model (right).
+- paper_id: chen2026gsprojection
+  venue: ICLR 2026
+  poster: /assets/studio/media/gauss-seidel.jpg
+  video: /assets/studio/media/gauss-seidel.mp4
+  alt: Molecular structures before and after correcting atomic positions.
+  caption: Gauss–Seidel projection resolves local clashes between atoms.
+- paper_id: chen2026surfacestovolumes
+  venue: Preprint 2026 · Protein-TetSphere
   poster: /assets/studio/media/surfaces-to-volumes.jpg
-  description: Registered volumetric protein geometry for ligand-binding pocket classification.
-  paper: https://arxiv.org/abs/2609.36277
-- id: open-boundary
-  title: Efficient Open-Boundary Poisson Solves
-  type: Simulation
-  venue: SIGGRAPH Asia 2026
-  paper_id: ni2026poisson
-  video: /assets/studio/media/open-boundary.mp4
-  poster: /assets/studio/media/open-boundary.jpg
-  description: Open-boundary field solves, demonstrated in a ferrofluid simulation.
-- id: worldagent
-  title: WorldAgent
-  type: Simulation
-  venue: Preprint · 2026
-  image: 2026worldagent.gif
-  description: Verification-guided agentic construction of physical worlds.
-  paper: https://arxiv.org/abs/2609.33208
-- id: worldcontact
-  title: WorldContact
-  type: Simulation
-  venue: Preprint · 2026
-  image: 2026worldcontact.gif
-  description: A contact-centric world model for scalable robot learning.
-  paper: https://arxiv.org/abs/2609.19600
+  video: /assets/studio/media/surfaces-to-volumes.mp4
+  alt: A ligand inside the translucent mesh of a protein binding pocket.
+  caption: The geometry of a protein binding pocket around a ligand.
+- paper_id: huang2026closingtrajectories
+  venue: SCA 2026 · Computer Graphics Forum
+  poster: /assets/studio/media/closing-trajectories.jpg
+  video: /assets/studio/media/closing-trajectories.mp4
+  alt: A yellow bird in flight against a blue sky.
+  caption: A flight cycle that repeats without a visible cut.
+- paper_id: wang2026worldparticle
+  venue: SIGGRAPH Asia 2026 · Conference Track
+  poster: /assets/studio/media/worldparticle.jpg
+  video: /assets/studio/media/worldparticle.mp4
+  alt: Water flows around rocks and a lighthouse in a particle simulation.
+  caption: WorldParticle predicts water flowing around solid obstacles.
+- paper_id: huang2026prio
+  venue: Preprint 2026
+  poster: /assets/studio/media/prio.jpg
+  video: /assets/studio/media/prio.mp4
+  alt: A simulated robot compresses a plush bear between its hands.
+  caption: In a simulated bedroom, a soft toy deforms as a robot squeezes it.
+- paper_id: liu2025muonbeamline
+  venue: Physical Review Accelerators and Beams 2025
+  poster: /assets/img/publication/thumbnail/muon-beamline-fig11.png
+  alt: Beamline layout from the copper target through the magnets to the experimental area.
+  caption: Figure 11. The layout of the proposed surface muon beamline at SHINE.

@@ -36,6 +36,8 @@ jobs:
         run: npm ci
 
       - name: Build and verify Site
+        env:
+          UMAMI_WEBSITE_ID: ${{ vars.UMAMI_WEBSITE_ID }}
         run: npm run build && npm run check
 
       - name: Upload Artifact

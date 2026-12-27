@@ -1,0 +1,31 @@
+<section id="publications" aria-labelledby="selected-title">
+  <div class="section-title">
+    {% if page.template == 'home' %}<h2 id="selected-title">Selected Publications</h2>{% else %}<h1 id="selected-title">Selected Publications</h1>{% endif %}
+    <p class="key"><sup>*</sup> Equal contribution &nbsp; <sup>†</sup> Corresponding author</p>
+  </div>
+  {% for paper in papers %}
+  <article class="paper" id="{{ paper.id }}">
+    <a class="preview" href="{% if paper.video %}{{ paper.video }}{% else %}{{ paper.poster }}{% endif %}"
+       aria-label="{% if paper.video %}Play video{% else %}Enlarge figure{% endif %} for {{ paper.title | escape }}">
+      <img src="{{ paper.poster }}" alt="{{ paper.alt | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+      {% if paper.video %}<video muted loop playsinline preload="none" aria-hidden="true"></video>{% endif %}
+      <span class="expand" aria-hidden="true"><svg viewBox="0 0 24 24">{% if paper.video %}<path d="M8 5.5 18.5 12 8 18.5Z" fill="currentColor"/>{% else %}<path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/>{% endif %}</svg></span>
+    </a>
+    <div class="paper-body">
+      <p class="venue">{{ paper.venue | escape }}</p>
+      <h3><a href="{{ paper.pdf }}" data-umami-event="Paper" data-umami-event-work="{{ paper.id }}">{{ paper.title | escape }}</a></h3>
+      <p class="authors">{% for author in paper.authors %}<span>{% if author == 'Siyuan Chen' %}<strong>{{ author }}</strong>{% else %}{{ author | escape }}{% endif %}{% if paper.equal contains author %}<sup>*</sup>{% endif %}{% if paper.corresponding contains author %}<sup>†</sup>{% endif %}{% unless forloop.last %},{% endunless %}</span> {% endfor %}</p>
+      <div class="paper-links">{% for link in paper.links %}<a href="{{ link.href | escape }}" data-umami-event="{{ link.label }}" data-umami-event-work="{{ paper.id }}">{{ link.label }}</a>{% endfor %}</div>
+      <p class="caption" hidden>{{ paper.caption | escape }}</p>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-header">
+    <h2 id="viewer-title"></h2>
+    <button aria-label="Close preview" class="icon-button" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="viewer-media"></div>
+  <div class="viewer-caption"><p></p><a download>Download</a></div>
+</dialog>
